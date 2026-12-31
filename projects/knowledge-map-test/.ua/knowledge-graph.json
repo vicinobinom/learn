@@ -1,0 +1,465 @@
+{
+ "version": "1.0.0",
+ "kind": "knowledge",
+ "project": {
+  "name": "Algebraic structures",
+  "languages": [
+   "markdown"
+  ],
+  "frameworks": [
+   "karpathy-wiki"
+  ],
+  "description": "Knowledge graph for Algebraic structures",
+  "analyzedAt": "2026-12-31T01:00:10.195498+00:00",
+  "gitCommitHash": "d8a59c900be60175fb9c019ff5e717a3d52a4555d74bd63a57f177de0869a1f7"
+ },
+ "nodes": [
+  {
+   "id": "article:field",
+   "type": "article",
+   "name": "Field",
+   "filePath": "field.md",
+   "summary": "A nonzero commutative [[ring]] in which every nonzero element has a multiplicative inverse. Example: [[rational-numbers]]. Counterexample: [[integers]], since 2 has no inverse there.",
+   "tags": [
+    "structures"
+   ],
+   "complexity": "simple",
+   "knowledgeMeta": {
+    "wikilinks": [
+     "ring",
+     "rational-numbers",
+     "integers"
+    ],
+    "category": "Structures",
+    "content": "# Field\n\nA nonzero commutative [[ring]] in which every nonzero element has a multiplicative inverse. Example: [[rational-numbers]]. Counterexample: [[integers]], since 2 has no inverse there.\n\nSource: [Wikipedia: Ring (mathematics)](https://www.wikipedia.com/wiki/Ring_axioms)\n",
+    "backlinks": [
+     "article:integers",
+     "article:rational-numbers"
+    ]
+   }
+  },
+  {
+   "id": "article:group",
+   "type": "article",
+   "name": "Group",
+   "filePath": "group.md",
+   "summary": "A [[monoid]] in which every element has an inverse. Example: [[integers]] under addition. Counterexample: [[natural-numbers]] under addition, since 1 has no inverse there.",
+   "tags": [
+    "structures"
+   ],
+   "complexity": "simple",
+   "knowledgeMeta": {
+    "wikilinks": [
+     "monoid",
+     "integers",
+     "natural-numbers"
+    ],
+    "category": "Structures",
+    "content": "# Group\n\nA [[monoid]] in which every element has an inverse. Example: [[integers]] under addition. Counterexample: [[natural-numbers]] under addition, since 1 has no inverse there.\n\nSource: [Wikipedia: Group (mathematics)](https://en.wikipedia.org/wiki/Group_(mathematics))\n",
+    "backlinks": [
+     "article:integers",
+     "article:natural-numbers",
+     "article:rational-numbers",
+     "article:ring"
+    ]
+   }
+  },
+  {
+   "id": "article:integers",
+   "type": "article",
+   "name": "Integers",
+   "filePath": "integers.md",
+   "summary": "Under addition they form a [[group]]. With multiplication they form a [[ring]] but not a [[field]].",
+   "tags": [
+    "examples"
+   ],
+   "complexity": "simple",
+   "knowledgeMeta": {
+    "wikilinks": [
+     "group",
+     "ring",
+     "field"
+    ],
+    "category": "Examples",
+    "content": "# Integers\n\nUnder addition they form a [[group]]. With multiplication they form a [[ring]] but not a [[field]].\n\nSource: [Wikipedia: Group (mathematics)](https://en.wikipedia.org/wiki/Group_(mathematics))\n",
+    "backlinks": [
+     "article:field",
+     "article:group",
+     "article:ring"
+    ]
+   }
+  },
+  {
+   "id": "article:monoid",
+   "type": "article",
+   "name": "Monoid",
+   "filePath": "monoid.md",
+   "summary": "A set with an associative operation and an identity element. Example: [[natural-numbers]] under addition, with 0.",
+   "tags": [
+    "structures"
+   ],
+   "complexity": "simple",
+   "knowledgeMeta": {
+    "wikilinks": [
+     "natural-numbers"
+    ],
+    "category": "Structures",
+    "content": "# Monoid\n\nA set with an associative operation and an identity element. Example: [[natural-numbers]] under addition, with 0.\n\nSource: [Wikipedia: Group (mathematics)](https://en.wikipedia.org/wiki/Group_(mathematics))\n",
+    "backlinks": [
+     "article:group",
+     "article:natural-numbers",
+     "article:ring"
+    ]
+   }
+  },
+  {
+   "id": "article:natural-numbers",
+   "type": "article",
+   "name": "Natural numbers",
+   "filePath": "natural-numbers.md",
+   "summary": "The numbers 0, 1, 2, and so on. Under addition they form a [[monoid]] but not a [[group]].",
+   "tags": [
+    "examples"
+   ],
+   "complexity": "simple",
+   "knowledgeMeta": {
+    "wikilinks": [
+     "monoid",
+     "group"
+    ],
+    "category": "Examples",
+    "content": "# Natural numbers\n\nThe numbers 0, 1, 2, and so on. Under addition they form a [[monoid]] but not a [[group]].\n\nSource: [Wikipedia: Group (mathematics)](https://en.wikipedia.org/wiki/Group_(mathematics))\n",
+    "backlinks": [
+     "article:group",
+     "article:monoid"
+    ]
+   }
+  },
+  {
+   "id": "article:rational-numbers",
+   "type": "article",
+   "name": "Rational numbers",
+   "filePath": "rational-numbers.md",
+   "summary": "With addition and multiplication they form a [[field]]. The nonzero rationals form a [[group]] under multiplication.",
+   "tags": [
+    "examples"
+   ],
+   "complexity": "simple",
+   "knowledgeMeta": {
+    "wikilinks": [
+     "field",
+     "group"
+    ],
+    "category": "Examples",
+    "content": "# Rational numbers\n\nWith addition and multiplication they form a [[field]]. The nonzero rationals form a [[group]] under multiplication.\n\nSource: [Wikipedia: Group (mathematics)](https://en.wikipedia.org/wiki/Group_(mathematics))\n",
+    "backlinks": [
+     "article:field"
+    ]
+   }
+  },
+  {
+   "id": "article:ring",
+   "type": "article",
+   "name": "Ring",
+   "filePath": "ring.md",
+   "summary": "A set with addition and multiplication: a [[group]] (commutative) under addition and a [[monoid]] under multiplication, with multiplication distributing over addition. Example: [[integers]].",
+   "tags": [
+    "structures"
+   ],
+   "complexity": "simple",
+   "knowledgeMeta": {
+    "wikilinks": [
+     "group",
+     "monoid",
+     "integers"
+    ],
+    "category": "Structures",
+    "content": "# Ring\n\nA set with addition and multiplication: a [[group]] (commutative) under addition and a [[monoid]] under multiplication, with multiplication distributing over addition. Example: [[integers]].\n\nSource: [Wikipedia: Ring (mathematics)](https://www.wikipedia.com/wiki/Ring_axioms)\n",
+    "backlinks": [
+     "article:field",
+     "article:integers"
+    ]
+   }
+  },
+  {
+   "id": "topic:structures",
+   "type": "topic",
+   "name": "Structures",
+   "summary": "Category from index: Structures (4 articles)",
+   "tags": [
+    "category"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "topic:examples",
+   "type": "topic",
+   "name": "Examples",
+   "summary": "Category from index: Examples (3 articles)",
+   "tags": [
+    "category"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "claim:integers-not-a-field",
+   "type": "claim",
+   "name": "The integers are not a field",
+   "summary": "2 has no multiplicative inverse among the integers.",
+   "tags": [
+    "counterexample"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "article:field",
+   "target": "article:ring",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:field",
+   "target": "article:rational-numbers",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:field",
+   "target": "article:integers",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:group",
+   "target": "article:monoid",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:group",
+   "target": "article:integers",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:group",
+   "target": "article:natural-numbers",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:integers",
+   "target": "article:group",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:integers",
+   "target": "article:ring",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:integers",
+   "target": "article:field",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:monoid",
+   "target": "article:natural-numbers",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:natural-numbers",
+   "target": "article:monoid",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:natural-numbers",
+   "target": "article:group",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:rational-numbers",
+   "target": "article:field",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:rational-numbers",
+   "target": "article:group",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:ring",
+   "target": "article:group",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:ring",
+   "target": "article:monoid",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:ring",
+   "target": "article:integers",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:monoid",
+   "target": "topic:structures",
+   "type": "categorized_under",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:group",
+   "target": "topic:structures",
+   "type": "categorized_under",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:ring",
+   "target": "topic:structures",
+   "type": "categorized_under",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:field",
+   "target": "topic:structures",
+   "type": "categorized_under",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:natural-numbers",
+   "target": "topic:examples",
+   "type": "categorized_under",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:integers",
+   "target": "topic:examples",
+   "type": "categorized_under",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:rational-numbers",
+   "target": "topic:examples",
+   "type": "categorized_under",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:group",
+   "target": "article:monoid",
+   "type": "builds_on",
+   "direction": "forward",
+   "weight": 0.8,
+   "description": "A group is a monoid with inverses."
+  },
+  {
+   "source": "article:ring",
+   "target": "article:group",
+   "type": "builds_on",
+   "direction": "forward",
+   "weight": 0.8,
+   "description": "The additive structure of a ring is a commutative group."
+  },
+  {
+   "source": "article:field",
+   "target": "article:ring",
+   "type": "builds_on",
+   "direction": "forward",
+   "weight": 0.8,
+   "description": "A field is a commutative ring with inverses for nonzero elements."
+  },
+  {
+   "source": "claim:integers-not-a-field",
+   "target": "article:integers",
+   "type": "exemplifies",
+   "direction": "forward",
+   "weight": 0.8,
+   "description": "Counterexample to the field property."
+  }
+ ],
+ "layers": [
+  {
+   "id": "layer:structures",
+   "name": "Structures",
+   "description": "Structures (5 nodes)",
+   "nodeIds": [
+    "article:monoid",
+    "article:group",
+    "article:ring",
+    "article:field",
+    "topic:structures"
+   ]
+  },
+  {
+   "id": "layer:examples",
+   "name": "Examples",
+   "description": "Examples (5 nodes)",
+   "nodeIds": [
+    "article:natural-numbers",
+    "article:integers",
+    "article:rational-numbers",
+    "topic:examples",
+    "claim:integers-not-a-field"
+   ]
+  }
+ ],
+ "tour": [
+  {
+   "order": 1,
+   "title": "Structures",
+   "description": "Explore the Structures section (4 articles)",
+   "nodeIds": [
+    "article:monoid",
+    "article:group",
+    "article:ring"
+   ]
+  },
+  {
+   "order": 2,
+   "title": "Examples",
+   "description": "Explore the Examples section (3 articles)",
+   "nodeIds": [
+    "article:natural-numbers",
+    "article:integers",
+    "article:rational-numbers"
+   ]
+  }
+ ]
+}
