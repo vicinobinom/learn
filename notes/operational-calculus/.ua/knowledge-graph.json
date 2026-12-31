@@ -1,0 +1,831 @@
+{
+ "version": "1.0.0",
+ "kind": "knowledge",
+ "project": {
+  "name": "Operational calculus",
+  "languages": [
+   "markdown"
+  ],
+  "frameworks": [
+   "karpathy-wiki"
+  ],
+  "description": "Knowledge graph for Operational calculus",
+  "analyzedAt": "2026-12-31T21:07:51.328817+00:00",
+  "gitCommitHash": "d8a59c900be60175fb9c019ff5e717a3d52a4555d74bd63a57f177de0869a1f7"
+ },
+ "nodes": [
+  {
+   "id": "article:convolution",
+   "type": "article",
+   "name": "Convolution",
+   "filePath": "convolution.md",
+   "summary": "For continuous $f,g$ on $[0,\\infty)$:",
+   "tags": [
+    "4. algebraic foundation"
+   ],
+   "complexity": "simple",
+   "knowledgeMeta": {
+    "wikilinks": [
+     "laplace-transform",
+     "titchmarsh-theorem"
+    ],
+    "category": "4. Algebraic foundation",
+    "content": "# Convolution\n\nFor continuous $f,g$ on $[0,\\infty)$:\n\n$$(f*g)(t)=\\int_0^t f(\\tau)\\,g(t-\\tau)\\,d\\tau.$$\n\nIt is commutative, and $\\mathcal L\\{f*g\\}=F(s)\\,G(s)$, see [[laplace-transform]].\n\n## Examples\n\n- $1*1=t$.\n- $t*t=t^3/6$.\n\n## Counterexample\n\nThe constant $1$ is not a unit for this product: $1*f=\\int_0^t f$, which is integration.\n\nNext: [[titchmarsh-theorem]].\n\n## Sources\n\n- [Pressbooks, Differential Equations, The Laplace Transform](https://pressbooks.pub/diffeqmathematica/chapter/chapter-7-the-laplace-transform/)\n- [Wikipedia, Convolution quotient (alternative source)](https://en.wikipedia.org/wiki/Convolution_quotient)\n\nChecked on 2026-12-31 through web search excerpts only; the pages themselves could not be opened.\n",
+    "backlinks": [
+     "article:laplace-transform",
+     "article:mikusinski-operators",
+     "article:titchmarsh-theorem"
+    ]
+   }
+  },
+  {
+   "id": "article:derivative-operator",
+   "type": "article",
+   "name": "The operator D",
+   "filePath": "derivative-operator.md",
+   "summary": "Let $D=\\dfrac{d}{dx}$ act on the space $C^\\infty(\\mathbb R)$. It is linear, and polynomials in $D$ with constant coefficients add and compose like ordinary polynomials:",
+   "tags": [
+    "1. operators"
+   ],
+   "complexity": "simple",
+   "knowledgeMeta": {
+    "wikilinks": [
+     "inverse-operators",
+     "exponential-shift"
+    ],
+    "category": "1. Operators",
+    "content": "# The operator D\n\nLet $D=\\dfrac{d}{dx}$ act on the space $C^\\infty(\\mathbb R)$. It is linear, and polynomials in $D$ with constant coefficients add and compose like ordinary polynomials:\n\n$$(D-1)(D-2)=D^2-3D+2=(D-2)(D-1).$$\n\n## Examples\n\n- $(D^2-3D+2)e^{x}=0$ and $(D^2-3D+2)e^{2x}=0$.\n- $(D-1)x^2=2x-x^2$.\n\n## Counterexample\n\nWith variable coefficients the operators do not commute: $D(xy)-x\\,Dy=y$, so $D x\\neq x D$.\n\nNext: [[inverse-operators]] and [[exponential-shift]].\n\n## Sources\n\n- [MIT 18.03 supplementary notes on operators](https://math.mit.edu/~jorloff/suppnotes/suppnotes03/o.pdf)\n\nChecked on 2026-12-31 through web search excerpts only; the pages themselves could not be opened.\n",
+    "backlinks": [
+     "article:exponential-shift",
+     "article:inverse-operators"
+    ]
+   }
+  },
+  {
+   "id": "article:expansion-theorem",
+   "type": "article",
+   "name": "Heaviside expansion theorem",
+   "filePath": "expansion-theorem.md",
+   "summary": "Let $Y,Z$ be polynomials, $\\deg Y\\le\\deg Z$, and let the roots $p_k$ of $Z$ be simple and nonzero. Then, for $t>0$:",
+   "tags": [
+    "2. heaviside's method"
+   ],
+   "complexity": "simple",
+   "knowledgeMeta": {
+    "wikilinks": [
+     "heaviside-operator",
+     "laplace-transform"
+    ],
+    "category": "2. Heaviside's method",
+    "content": "# Heaviside expansion theorem\n\nLet $Y,Z$ be polynomials, $\\deg Y\\le\\deg Z$, and let the roots $p_k$ of $Z$ be simple and nonzero. Then, for $t>0$:\n\n$$\\frac{Y(p)}{Z(p)}1=\\frac{Y(0)}{Z(0)}+\\sum_k\\frac{Y(p_k)}{p_k\\,Z'(p_k)}e^{p_kt}.$$\n\nThe partial-fraction coefficients can be found by the cover-up rule.\n\n## Example\n\n$$\\frac{1}{(p+1)(p+2)}1=\\frac12-e^{-t}+\\frac12e^{-2t}.$$\n\n## Counterexample\n\nFor $Z=(p+1)^2$ the root is double and $Z'(-1)=0$, so the formula does not apply. The result is $1-e^{-t}-te^{-t}$.\n\nBuilds on [[heaviside-operator]]; compare [[laplace-transform]].\n\n## Sources\n\n- [Wikipedia, Heaviside cover-up method (alternative source)](https://en.wikipedia.org/wiki/Heaviside_cover-up_method)\n- [J. Lützen, *Heaviside's operational calculus and the attempts to rigorise it*, Arch. Hist. Exact Sci. 21 (1979)](https://doi.org/10.1007/BF00330405)\n- [Wikipedia, Operational calculus (alternative source)](https://en.wikipedia.org/wiki/Operational_calculus)\n\nChecked on 2026-12-31 through web search excerpts only; the pages themselves could not be opened.\n\nNot confirmed in a source text: the displayed formula of the theorem; it was checked numerically against the differential equation.\n",
+    "backlinks": [
+     "article:heaviside-operator",
+     "article:initial-value-problems"
+    ]
+   }
+  },
+  {
+   "id": "article:exponential-shift",
+   "type": "article",
+   "name": "Exponential shift theorem",
+   "filePath": "exponential-shift.md",
+   "summary": "For a polynomial $P$ and a sufficiently differentiable $y$:",
+   "tags": [
+    "1. operators"
+   ],
+   "complexity": "simple",
+   "knowledgeMeta": {
+    "wikilinks": [
+     "derivative-operator",
+     "inverse-operators"
+    ],
+    "category": "1. Operators",
+    "content": "# Exponential shift theorem\n\nFor a polynomial $P$ and a sufficiently differentiable $y$:\n\n$$P(D)\\left(e^{ax}y\\right)=e^{ax}P(D+a)\\,y.$$\n\n## Examples\n\n- $(D-1)(xe^x)=e^x$.\n- $(D-2)^2y=0$ has the solutions $y=(c_1+c_2x)e^{2x}$.\n\n## Counterexample\n\nThe factor must be an exponential: $D(x\\,y)=x\\,Dy+y$, which is not $x\\,(D+a)y$ for any constant $a$.\n\nUses [[derivative-operator]]; helps with [[inverse-operators]].\n\n## Sources\n\n- [Wikipedia, Shift theorem (alternative source)](https://en.wikipedia.org/wiki/Shift_theorem)\n- [MIT 18.03 supplementary notes on operators](https://math.mit.edu/~jorloff/suppnotes/suppnotes03/o.pdf)\n\nChecked on 2026-12-31 through web search excerpts only; the pages themselves could not be opened.\n",
+    "backlinks": [
+     "article:derivative-operator"
+    ]
+   }
+  },
+  {
+   "id": "article:heaviside-operator",
+   "type": "article",
+   "name": "Heaviside operator p",
+   "filePath": "heaviside-operator.md",
+   "summary": "Heaviside wrote $p=\\dfrac{d}{dt}$ and read $\\dfrac1p$ as integration from $0$. Acting on the [[unit-step]], for $t>0$:",
+   "tags": [
+    "2. heaviside's method"
+   ],
+   "complexity": "simple",
+   "knowledgeMeta": {
+    "wikilinks": [
+     "unit-step",
+     "expansion-theorem"
+    ],
+    "category": "2. Heaviside's method",
+    "content": "# Heaviside operator p\n\nHeaviside wrote $p=\\dfrac{d}{dt}$ and read $\\dfrac1p$ as integration from $0$. Acting on the [[unit-step]], for $t>0$:\n\n$$\\frac{1}{p^n}1=\\frac{t^n}{n!}.$$\n\nExpanding in powers of $1/p$:\n\n$$\\frac{p}{p-a}1=\\sum_{n\\ge0}\\frac{a^n}{p^n}1=e^{at}.$$\n\n## Examples\n\n- $\\dfrac{1}{p}1=t$ and $\\dfrac{1}{p^2}1=\\dfrac{t^2}{2}$.\n- $\\dfrac{1}{p-a}1=\\dfrac{e^{at}-1}{a}$ for $a\\neq0$.\n\n## Counterexample\n\n$p$ and $1/p$ do not commute on functions with $f(0)\\neq0$: $\\dfrac1p\\,p\\,f=f-f(0)$.\n\nNext: [[expansion-theorem]].\n\n## Sources\n\n- [Wikipedia, Operational calculus (alternative source)](https://en.wikipedia.org/wiki/Operational_calculus)\n- [J. Lützen, *Heaviside's operational calculus and the attempts to rigorise it*, Arch. Hist. Exact Sci. 21 (1979)](https://doi.org/10.1007/BF00330405)\n\nChecked on 2026-12-31 through web search excerpts only; the pages themselves could not be opened.\n\nNot confirmed in a source text: the last two formulas and the counterexample; they were checked by direct computation.\n",
+    "backlinks": [
+     "article:expansion-theorem",
+     "article:history",
+     "article:unit-step"
+    ]
+   }
+  },
+  {
+   "id": "article:history",
+   "type": "article",
+   "name": "History",
+   "filePath": "history.md",
+   "summary": "Operational calculus treats differentiation as an algebraic symbol and solves differential equations by computing with that symbol.",
+   "tags": [
+    "1. operators"
+   ],
+   "complexity": "simple",
+   "knowledgeMeta": {
+    "wikilinks": [
+     "heaviside-operator",
+     "laplace-transform",
+     "mikusinski-operators"
+    ],
+    "category": "1. Operators",
+    "content": "# History\n\nOperational calculus treats differentiation as an algebraic symbol and solves differential equations by computing with that symbol.\n\n- O. Heaviside developed his version between 1880 and 1887 to solve the equations of electrical circuits, see [[heaviside-operator]].\n- Pure mathematicians criticised it as not rigorous. T. J. Bromwich later justified it through integral transforms, see [[laplace-transform]].\n- J. R. Carson (1926) and H. Jeffreys (1927) wrote systematic accounts.\n- J. Mikusiński (from 1949) gave a purely algebraic construction, see [[mikusinski-operators]].\n\nLützen groups the attempts to make the method rigorous into two families: integral transforms (Bromwich, Carson, van der Pol, Doetsch) and algebra (Lévy, Mikusiński).\n\n## Sources\n\n- [Wikipedia, Operational calculus (alternative source)](https://en.wikipedia.org/wiki/Operational_calculus)\n- [J. Lützen, *Heaviside's operational calculus and the attempts to rigorise it*, Arch. Hist. Exact Sci. 21 (1979)](https://doi.org/10.1007/BF00330405)\n- [MacTutor, Oliver Heaviside](https://mathshistory.st-andrews.ac.uk/Biographies/Heaviside/)\n- [J. R. Carson, *Electric Circuit Theory and the Operational Calculus*, McGraw-Hill, 1926 (catalogue record only)](https://libcat.library.tamu.edu/Record/in00000053377/Details)\n- [H. Jeffreys, *Operational Methods in Mathematical Physics*, Cambridge, 1927 (AMS review)](https://www.ams.org/journals/bull/1929-35-06/S0002-9904-1929-04822-5/)\n\nChecked on 2026-12-31 through web search excerpts only; the pages themselves could not be opened.\n",
+    "backlinks": []
+   }
+  },
+  {
+   "id": "article:initial-value-problems",
+   "type": "article",
+   "name": "Initial value problems",
+   "filePath": "initial-value-problems.md",
+   "summary": "The transform turns a linear equation with constant coefficients into an algebraic one.",
+   "tags": [
+    "3. laplace transform and physics"
+   ],
+   "complexity": "simple",
+   "knowledgeMeta": {
+    "wikilinks": [
+     "expansion-theorem",
+     "laplace-transform"
+    ],
+    "category": "3. Laplace transform and physics",
+    "content": "# Initial value problems\n\nThe transform turns a linear equation with constant coefficients into an algebraic one.\n\n## Example\n\n$$y''+3y'+2y=1,\\quad y(0)=y'(0)=0.$$\n\n$$Y(s)=\\frac{1}{s(s+1)(s+2)}=\\frac{1/2}{s}-\\frac{1}{s+1}+\\frac{1/2}{s+2},$$\n\n$$y(t)=\\frac12-e^{-t}+\\frac12e^{-2t}.$$\n\nIt agrees with the result of the [[expansion-theorem]].\n\n## Counterexample\n\nFor $y'=y^2$ the transform of $y^2$ is not $Y(s)^2$, so the method does not reduce the equation to algebra.\n\nUses [[laplace-transform]].\n\n## Sources\n\n- [Pressbooks, Differential Equations, The Laplace Transform](https://pressbooks.pub/diffeqmathematica/chapter/chapter-7-the-laplace-transform/)\n- [Wikipedia, Heaviside cover-up method (alternative source)](https://en.wikipedia.org/wiki/Heaviside_cover-up_method)\n\nChecked on 2026-12-31 through web search excerpts only; the pages themselves could not be opened.\n\nNot confirmed in a source text: the worked example; it was checked numerically.\n",
+    "backlinks": [
+     "article:laplace-transform",
+     "article:rc-circuit"
+    ]
+   }
+  },
+  {
+   "id": "article:inverse-operators",
+   "type": "article",
+   "name": "Inverse operators",
+   "filePath": "inverse-operators.md",
+   "summary": "$D$ is not injective, since $D1=0$. An \"inverse\" must therefore fix a condition. With $Jf(x)=\\int_0^x f(t)\\,dt$:",
+   "tags": [
+    "1. operators"
+   ],
+   "complexity": "simple",
+   "knowledgeMeta": {
+    "wikilinks": [
+     "derivative-operator"
+    ],
+    "category": "1. Operators",
+    "content": "# Inverse operators\n\n$D$ is not injective, since $D1=0$. An \"inverse\" must therefore fix a condition. With $Jf(x)=\\int_0^x f(t)\\,dt$:\n\n$$DJf=f,\\qquad JDf=f-f(0).$$\n\nWith the initial value zero, the solution of $(D-a)y=f$ is\n\n$$\\frac{1}{D-a}f=e^{ax}\\int_0^x e^{-at}f(t)\\,dt.$$\n\nOn a polynomial, a formal series in $D$ terminates and gives one particular solution:\n\n$$\\frac{1}{1-D}x^2=(1+D+D^2+\\dots)x^2=x^2+2x+2.$$\n\n## Examples\n\n- $\\dfrac{1}{D-1}1=e^x-1$.\n- $(1-D)(x^2+2x+2)=x^2$.\n\n## Counterexample\n\nOn $f=e^x$ every term of $(1+D+D^2+\\dots)f$ equals $e^x$, so the series diverges.\n\nBuilds on [[derivative-operator]].\n\n## Sources\n\n- [MIT 18.03 supplementary notes on operators](https://math.mit.edu/~jorloff/suppnotes/suppnotes03/o.pdf)\n- [Wikipedia, Operational calculus (alternative source)](https://en.wikipedia.org/wiki/Operational_calculus)\n\nChecked on 2026-12-31 through web search excerpts only; the pages themselves could not be opened.\n\nNot confirmed in a source text: the formulas of this page; they were checked by direct computation.\n",
+    "backlinks": [
+     "article:derivative-operator",
+     "article:exponential-shift"
+    ]
+   }
+  },
+  {
+   "id": "article:laplace-transform",
+   "type": "article",
+   "name": "Laplace transform",
+   "filePath": "laplace-transform.md",
+   "summary": "$$F(s)=\\mathcal L\\{f\\}(s)=\\int_0^\\infty e^{-st}f(t)\\,dt.$$",
+   "tags": [
+    "3. laplace transform and physics"
+   ],
+   "complexity": "simple",
+   "knowledgeMeta": {
+    "wikilinks": [
+     "initial-value-problems",
+     "convolution"
+    ],
+    "category": "3. Laplace transform and physics",
+    "content": "# Laplace transform\n\n$$F(s)=\\mathcal L\\{f\\}(s)=\\int_0^\\infty e^{-st}f(t)\\,dt.$$\n\nIt is enough that $f$ be piecewise continuous and of exponential order, $|f(t)|\\le Me^{ct}$; then $F(s)$ exists for $s>c$.\n\n| $f(t)$ | $F(s)$ |\n|---|---|\n| $1$ | $1/s$ |\n| $t^n$ | $n!/s^{n+1}$ |\n| $e^{at}$ | $1/(s-a)$ |\n| $\\sin bt$ | $b/(s^2+b^2)$ |\n| $\\cos bt$ | $s/(s^2+b^2)$ |\n\nThe derivative becomes multiplication: $\\mathcal L\\{f'\\}=sF(s)-f(0)$.\n\n## Counterexample\n\n$f(t)=e^{t^2}$ is not of exponential order and has no Laplace transform for any real $s$.\n\nUsed in [[initial-value-problems]]; related to [[convolution]].\n\n## Sources\n\n- [Pressbooks, Differential Equations, The Laplace Transform](https://pressbooks.pub/diffeqmathematica/chapter/chapter-7-the-laplace-transform/)\n- [J. Lützen, *Heaviside's operational calculus and the attempts to rigorise it*, Arch. Hist. Exact Sci. 21 (1979)](https://doi.org/10.1007/BF00330405)\n\nChecked on 2026-12-31 through web search excerpts only; the pages themselves could not be opened.\n",
+    "backlinks": [
+     "article:convolution",
+     "article:expansion-theorem",
+     "article:history",
+     "article:initial-value-problems"
+    ]
+   }
+  },
+  {
+   "id": "article:mikusinski-operators",
+   "type": "article",
+   "name": "Mikusiński operators",
+   "filePath": "mikusinski-operators.md",
+   "summary": "Since [[convolution]] gives a commutative ring without zero divisors ([[titchmarsh-theorem]]), it has a field of fractions, in the same way that $\\mathbb Q$ comes from $\\mathbb Z$. Its elements are...",
+   "tags": [
+    "4. algebraic foundation"
+   ],
+   "complexity": "simple",
+   "knowledgeMeta": {
+    "wikilinks": [
+     "convolution",
+     "titchmarsh-theorem"
+    ],
+    "category": "4. Algebraic foundation",
+    "content": "# Mikusiński operators\n\nSince [[convolution]] gives a commutative ring without zero divisors ([[titchmarsh-theorem]]), it has a field of fractions, in the same way that $\\mathbb Q$ comes from $\\mathbb Z$. Its elements are convolution quotients.\n\nLet $l=\\{1\\}$ be the integration operator and $s=1/l$. For a function $f$ with continuous derivative:\n\n$$\\{f'\\}=s\\{f\\}-f(0),\\qquad \\frac{1}{s-a}=\\{e^{at}\\}.$$\n\nThe unit of the field plays the role of the Dirac delta.\n\n## Examples\n\n- $1/s=\\{1\\}$ and $1/s^2=\\{t\\}$.\n- $y'-ay=0,\\ y(0)=1$ gives $(s-a)y=1$, so $y=\\{e^{at}\\}$.\n\n## Counterexample\n\n$s$ is not a function: there is no continuous $g$ with $g*\\{1\\}*f=f$ for every continuous $f$.\n\n## Sources\n\n- [Wikipedia, Convolution quotient (alternative source)](https://en.wikipedia.org/wiki/Convolution_quotient)\n- [Wikipedia, Operational calculus (alternative source)](https://en.wikipedia.org/wiki/Operational_calculus)\n\nChecked on 2026-12-31 through web search excerpts only; the pages themselves could not be opened.\n\nNot confirmed in a source text: the formulas for $s$; they agree with the Laplace rules.\n",
+    "backlinks": [
+     "article:history",
+     "article:titchmarsh-theorem"
+    ]
+   }
+  },
+  {
+   "id": "article:rc-circuit",
+   "type": "article",
+   "name": "RC circuit",
+   "filePath": "rc-circuit.md",
+   "summary": "A resistor $R$ and a capacitor $C$ in series with a source $V$ switched on at $t=0$, initially uncharged:",
+   "tags": [
+    "3. laplace transform and physics"
+   ],
+   "complexity": "simple",
+   "knowledgeMeta": {
+    "wikilinks": [
+     "unit-step",
+     "initial-value-problems"
+    ],
+    "category": "3. Laplace transform and physics",
+    "content": "# RC circuit\n\nA resistor $R$ and a capacitor $C$ in series with a source $V$ switched on at $t=0$, initially uncharged:\n\n$$RC\\,v'+v=V\\,u(t),\\qquad v(t)=V\\left(1-e^{-t/RC}\\right).$$\n\n## Example\n\nWith $R=10\\ \\mathrm{k\\Omega}$, $C=100\\ \\mathrm{\\mu F}$ and $V=5\\ \\mathrm V$: $RC=1\\ \\mathrm s$ and $v(1\\,\\mathrm s)\\approx3.16\\ \\mathrm V$.\n\n## Limit of the model\n\nIf the capacitor starts with a charge, $v(0)\\neq0$ and the formula above does not hold.\n\nUses [[unit-step]] and [[initial-value-problems]].\n\n## Sources\n\n- [University of Rhode Island, ELE 314 handout on an RC circuit](https://www.ele.uri.edu/courses/ele314/handouts/YS03_Circuit_1a.pdf)\n\nChecked on 2026-12-31 through web search excerpts only; the pages themselves could not be opened.\n\nNot confirmed in a source text: the single-resistor reduction of the formula; it follows from the equation and was checked numerically.\n",
+    "backlinks": [
+     "article:unit-step"
+    ]
+   }
+  },
+  {
+   "id": "article:titchmarsh-theorem",
+   "type": "article",
+   "name": "Titchmarsh convolution theorem",
+   "filePath": "titchmarsh-theorem.md",
+   "summary": "Titchmarsh (1926): if $f,g$ are continuous on $[0,\\infty)$ and $f*g=0$, then $f=0$ or $g=0$. Hence the ring $(C[0,\\infty),+,*)$ has no zero divisors.",
+   "tags": [
+    "4. algebraic foundation"
+   ],
+   "complexity": "simple",
+   "knowledgeMeta": {
+    "wikilinks": [
+     "convolution",
+     "mikusinski-operators"
+    ],
+    "category": "4. Algebraic foundation",
+    "content": "# Titchmarsh convolution theorem\n\nTitchmarsh (1926): if $f,g$ are continuous on $[0,\\infty)$ and $f*g=0$, then $f=0$ or $g=0$. Hence the ring $(C[0,\\infty),+,*)$ has no zero divisors.\n\n## Counterexample for another product\n\nFor the pointwise product the statement fails: two nonzero continuous functions with disjoint supports have product zero.\n\nUses [[convolution]]; makes [[mikusinski-operators]] possible.\n\n## Sources\n\n- [Wikipedia, Titchmarsh convolution theorem (alternative source)](https://en.wikipedia.org/wiki/Titchmarsh_convolution_theorem)\n- [Wikipedia, Convolution quotient (alternative source)](https://en.wikipedia.org/wiki/Convolution_quotient)\n\nChecked on 2026-12-31 through web search excerpts only; the pages themselves could not be opened.\n",
+    "backlinks": [
+     "article:convolution",
+     "article:mikusinski-operators"
+    ]
+   }
+  },
+  {
+   "id": "article:unit-step",
+   "type": "article",
+   "name": "Unit step function",
+   "filePath": "unit-step.md",
+   "summary": "$$u(t)=\\begin{cases}0,&t<0\\\\1,&t>0\\end{cases}$$",
+   "tags": [
+    "2. heaviside's method"
+   ],
+   "complexity": "simple",
+   "knowledgeMeta": {
+    "wikilinks": [
+     "rc-circuit",
+     "heaviside-operator"
+    ],
+    "category": "2. Heaviside's method",
+    "content": "# Unit step function\n\n$$u(t)=\\begin{cases}0,&t<0\\\\1,&t>0\\end{cases}$$\n\nThe value at $t=0$ is a convention. The step models a source switched on at $t=0$, as in [[rc-circuit]].\n\n## Example\n\n$u(t-1)-u(t-3)$ is a pulse equal to $1$ for $1<t<3$ and $0$ outside $[1,3]$.\n\nUsed in [[heaviside-operator]].\n\n## Sources\n\n- [Wikipedia, Operational calculus (alternative source)](https://en.wikipedia.org/wiki/Operational_calculus)\n\nChecked on 2026-12-31 through web search excerpts only; the pages themselves could not be opened.\n\nNot confirmed in a source text: the pulse example.\n",
+    "backlinks": [
+     "article:heaviside-operator",
+     "article:rc-circuit"
+    ]
+   }
+  },
+  {
+   "id": "topic:1.-operators",
+   "type": "topic",
+   "name": "1. Operators",
+   "summary": "Category from index: 1. Operators (4 articles)",
+   "tags": [
+    "category"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "topic:2.-heaviside's-method",
+   "type": "topic",
+   "name": "2. Heaviside's method",
+   "summary": "Category from index: 2. Heaviside's method (3 articles)",
+   "tags": [
+    "category"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "topic:3.-laplace-transform-and-physics",
+   "type": "topic",
+   "name": "3. Laplace transform and physics",
+   "summary": "Category from index: 3. Laplace transform and physics (3 articles)",
+   "tags": [
+    "category"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "topic:4.-algebraic-foundation",
+   "type": "topic",
+   "name": "4. Algebraic foundation",
+   "summary": "Category from index: 4. Algebraic foundation (3 articles)",
+   "tags": [
+    "category"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "entity:heaviside",
+   "type": "entity",
+   "name": "Oliver Heaviside",
+   "summary": "Developed the operator method for circuit equations.",
+   "tags": [
+    "person"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "entity:mikusinski",
+   "type": "entity",
+   "name": "Jan Mikusiński",
+   "summary": "Algebraic construction through convolution quotients.",
+   "tags": [
+    "person"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "entity:titchmarsh",
+   "type": "entity",
+   "name": "E. C. Titchmarsh",
+   "summary": "Proved the convolution theorem in 1926.",
+   "tags": [
+    "person"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "entity:jeffreys",
+   "type": "entity",
+   "name": "Harold Jeffreys",
+   "summary": "Author of a 1927 Cambridge account of operational methods.",
+   "tags": [
+    "person"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "entity:carson",
+   "type": "entity",
+   "name": "John R. Carson",
+   "summary": "Author of a 1926 book on circuit theory and operational calculus.",
+   "tags": [
+    "person"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "article:convolution",
+   "target": "article:laplace-transform",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:convolution",
+   "target": "article:titchmarsh-theorem",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:derivative-operator",
+   "target": "article:inverse-operators",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:derivative-operator",
+   "target": "article:exponential-shift",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:expansion-theorem",
+   "target": "article:heaviside-operator",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:expansion-theorem",
+   "target": "article:laplace-transform",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:exponential-shift",
+   "target": "article:derivative-operator",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:exponential-shift",
+   "target": "article:inverse-operators",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:heaviside-operator",
+   "target": "article:unit-step",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:heaviside-operator",
+   "target": "article:expansion-theorem",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:history",
+   "target": "article:heaviside-operator",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:history",
+   "target": "article:laplace-transform",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:history",
+   "target": "article:mikusinski-operators",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:initial-value-problems",
+   "target": "article:expansion-theorem",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:initial-value-problems",
+   "target": "article:laplace-transform",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:inverse-operators",
+   "target": "article:derivative-operator",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:laplace-transform",
+   "target": "article:initial-value-problems",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:laplace-transform",
+   "target": "article:convolution",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:mikusinski-operators",
+   "target": "article:convolution",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:mikusinski-operators",
+   "target": "article:titchmarsh-theorem",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:rc-circuit",
+   "target": "article:unit-step",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:rc-circuit",
+   "target": "article:initial-value-problems",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:titchmarsh-theorem",
+   "target": "article:convolution",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:titchmarsh-theorem",
+   "target": "article:mikusinski-operators",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:unit-step",
+   "target": "article:rc-circuit",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:unit-step",
+   "target": "article:heaviside-operator",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "article:history",
+   "target": "topic:1.-operators",
+   "type": "categorized_under",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:derivative-operator",
+   "target": "topic:1.-operators",
+   "type": "categorized_under",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:inverse-operators",
+   "target": "topic:1.-operators",
+   "type": "categorized_under",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:exponential-shift",
+   "target": "topic:1.-operators",
+   "type": "categorized_under",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:unit-step",
+   "target": "topic:2.-heaviside's-method",
+   "type": "categorized_under",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:heaviside-operator",
+   "target": "topic:2.-heaviside's-method",
+   "type": "categorized_under",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:expansion-theorem",
+   "target": "topic:2.-heaviside's-method",
+   "type": "categorized_under",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:laplace-transform",
+   "target": "topic:3.-laplace-transform-and-physics",
+   "type": "categorized_under",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:initial-value-problems",
+   "target": "topic:3.-laplace-transform-and-physics",
+   "type": "categorized_under",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:rc-circuit",
+   "target": "topic:3.-laplace-transform-and-physics",
+   "type": "categorized_under",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:convolution",
+   "target": "topic:4.-algebraic-foundation",
+   "type": "categorized_under",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:titchmarsh-theorem",
+   "target": "topic:4.-algebraic-foundation",
+   "type": "categorized_under",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:mikusinski-operators",
+   "target": "topic:4.-algebraic-foundation",
+   "type": "categorized_under",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:history",
+   "target": "entity:heaviside",
+   "type": "cites",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:heaviside-operator",
+   "target": "entity:heaviside",
+   "type": "cites",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:expansion-theorem",
+   "target": "entity:heaviside",
+   "type": "cites",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:history",
+   "target": "entity:mikusinski",
+   "type": "cites",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:mikusinski-operators",
+   "target": "entity:mikusinski",
+   "type": "cites",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:titchmarsh-theorem",
+   "target": "entity:titchmarsh",
+   "type": "cites",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:history",
+   "target": "entity:jeffreys",
+   "type": "cites",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "article:history",
+   "target": "entity:carson",
+   "type": "cites",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ],
+ "layers": [
+  {
+   "id": "layer:1.-operators",
+   "name": "1. Operators",
+   "description": "1. Operators (9 nodes)",
+   "nodeIds": [
+    "article:history",
+    "article:derivative-operator",
+    "article:inverse-operators",
+    "article:exponential-shift",
+    "topic:1.-operators",
+    "entity:heaviside",
+    "entity:mikusinski",
+    "entity:jeffreys",
+    "entity:carson"
+   ]
+  },
+  {
+   "id": "layer:2.-heaviside's-method",
+   "name": "2. Heaviside's method",
+   "description": "2. Heaviside's method (4 nodes)",
+   "nodeIds": [
+    "article:unit-step",
+    "article:heaviside-operator",
+    "article:expansion-theorem",
+    "topic:2.-heaviside's-method"
+   ]
+  },
+  {
+   "id": "layer:3.-laplace-transform-and-physics",
+   "name": "3. Laplace transform and physics",
+   "description": "3. Laplace transform and physics (4 nodes)",
+   "nodeIds": [
+    "article:laplace-transform",
+    "article:initial-value-problems",
+    "article:rc-circuit",
+    "topic:3.-laplace-transform-and-physics"
+   ]
+  },
+  {
+   "id": "layer:4.-algebraic-foundation",
+   "name": "4. Algebraic foundation",
+   "description": "4. Algebraic foundation (5 nodes)",
+   "nodeIds": [
+    "article:convolution",
+    "article:titchmarsh-theorem",
+    "article:mikusinski-operators",
+    "topic:4.-algebraic-foundation",
+    "entity:titchmarsh"
+   ]
+  }
+ ],
+ "tour": [
+  {
+   "order": 1,
+   "title": "1. Operators",
+   "description": "Explore the 1. Operators section (4 articles)",
+   "nodeIds": [
+    "article:history",
+    "article:derivative-operator",
+    "article:inverse-operators"
+   ]
+  },
+  {
+   "order": 2,
+   "title": "2. Heaviside's method",
+   "description": "Explore the 2. Heaviside's method section (3 articles)",
+   "nodeIds": [
+    "article:unit-step",
+    "article:heaviside-operator",
+    "article:expansion-theorem"
+   ]
+  },
+  {
+   "order": 3,
+   "title": "3. Laplace transform and physics",
+   "description": "Explore the 3. Laplace transform and physics section (3 articles)",
+   "nodeIds": [
+    "article:laplace-transform",
+    "article:initial-value-problems",
+    "article:rc-circuit"
+   ]
+  },
+  {
+   "order": 4,
+   "title": "4. Algebraic foundation",
+   "description": "Explore the 4. Algebraic foundation section (3 articles)",
+   "nodeIds": [
+    "article:convolution",
+    "article:titchmarsh-theorem",
+    "article:mikusinski-operators"
+   ]
+  }
+ ]
+}
