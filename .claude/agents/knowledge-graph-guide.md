@@ -1,0 +1,1 @@
+../../vendor/understand-anything-plugin/agents/knowledge-graph-guide.md

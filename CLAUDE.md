@@ -73,6 +73,13 @@ reference again before citing it.
 - Name files and folders in kebab-case. Keep names that tools or a language
   require (`README.md`, `CLAUDE.md`, `SKILL.md`, `__init__.py`).
 
+## Third-party skills
+
+`vendor/` holds third-party code, kept with its original names. Before using an
+`understand*` skill, run `scripts/setup-understand-anything.sh`. Use
+`understand-publish` only when the user explicitly asks, because it sends data to
+an external service. See `vendor/README.md`.
+
 ## Branches
 
 - `main` is the default branch and holds everything that must last.
