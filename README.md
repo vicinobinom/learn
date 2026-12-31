@@ -12,6 +12,8 @@ follows are in `CLAUDE.md`.
 | `projects/` | Larger pieces of work that combine several topics |
 | `references/` | Book lists and other sources |
 | `.claude/skills/` | Claude Code skills used in this repository |
+| `vendor/` | Third-party code, see `vendor/README.md` |
+| `scripts/` | Setup scripts |
 
 ## How to use
 
@@ -25,6 +27,14 @@ Each skill lives in its own folder, with a `SKILL.md` file:
 
 ```
 .claude/skills/skill-name/SKILL.md
+```
+
+## Understand-Anything
+
+Before using the `/understand` skills in a new cloud session, run:
+
+```
+scripts/setup-understand-anything.sh
 ```
 
 ## Naming
