@@ -1,8 +1,8 @@
 # Reference books
 
-Bibliographic data checked through web search on 2026-12-31, against the pages
-linked in each row. Full texts were not consulted. Market availability (Amazon,
-second-hand shops) was **not** verified: check it before buying.
+Bibliographic data was checked on 2026-12-31 against web search results for the
+pages linked in each row. The pages themselves and the books were not opened.
+Market availability (Amazon, second-hand shops) was **not** verified.
 
 ## French undergraduate books (about 1880-1990)
 
