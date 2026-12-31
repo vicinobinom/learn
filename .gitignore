@@ -1,0 +1,16 @@
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Configurações locais
+.claude/settings.local.json
+
+# Dependências e arquivos gerados
+node_modules/
+__pycache__/
+.venv/
+
+# Sistema
+.DS_Store
+Thumbs.db
