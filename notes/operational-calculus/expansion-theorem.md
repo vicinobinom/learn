@@ -8,11 +8,11 @@ The partial-fraction coefficients can be found by the cover-up rule.
 
 ## Example
 
-$$\frac{1}{(p+1)(p+2)}1=\frac12-e^{-t}+\frac12e^{-2t}.$$
+$$\frac{1}{(p+I)(p+2I)}1=\frac12-e^{-t}+\frac12e^{-2t}.$$
 
 ## Counterexample
 
-For $Z=(p+1)^2$ the root is double and $Z'(-1)=0$, so the formula does not apply. The result is $1-e^{-t}-te^{-t}$.
+For $Z(p)=(p+I)^2$ the root is double and $Z'(-1)=0$, so the formula does not apply. The result is $1-e^{-t}-te^{-t}$.
 
 Builds on [[heaviside-operator]]; compare [[laplace-transform]].
 

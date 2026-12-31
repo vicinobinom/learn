@@ -76,14 +76,14 @@ const sel=(id,l,v)=>`<label>${l} <select id="${id}">${Object.keys(fns).map(k=>`<
 
 const labs={
 'lab-operator':{
-  intro:'A particular solution of $(1-aD)\\,y=f$ for a polynomial $f(x)=c_0+c_1x+c_2x^2+c_3x^3$, from the terminating series $y=f+aDf+a^2D^2f+\\dots$',
+  intro:'A particular solution of $(I-aD)\\,y=f$ for a polynomial $f(x)=c_0+c_1x+c_2x^2+c_3x^3$, from the terminating series $y=(I+aD+a^2D^2+\\dots)f$',
   form:()=>['c0','c1','c2','c3'].map((c,i)=>`<label>c${i} <input type="number" id="${c}" value="${i===2?1:0}"></label>`).join('')+'<label>a <input type="number" id="a" value="1"></label>',
   run:v=>{const f=[v.c0,v.c1,v.c2,v.c3];const D=p=>p.slice(1).map((c,i)=>c*(i+1));let y=[0,0,0,0],d=f,k=1;
     while(d.length){d.forEach((c,i)=>y[i]+=k*c);d=D(d);k*=v.a}
     const dy=D(y);const chk=y.map((c,i)=>c-v.a*(dy[i]||0));
     return tex(`f=${poly(f)},\\qquad y=${poly(y)}`,1)+tex(`\\text{check: } y-a\\,y'=${poly(chk)}`,1)}},
 'lab-step':{
-  intro:'$\\dfrac{1}{(p-p_1)(p-p_2)}1$ by the expansion theorem, compared with a numerical solution of the differential equation (Runge–Kutta, zero initial conditions). Choose two negative roots.',
+  intro:'$\\dfrac{1}{(p-p_1I)(p-p_2I)}1$ by the expansion theorem, compared with a numerical solution of the differential equation (Runge–Kutta, zero initial conditions). Choose two negative roots.',
   form:()=>range('p1','p₁',-5,-0.5,-1,0.5)+range('p2','p₂',-5,-0.5,-2,0.5),
   run:v=>{const{p1,p2}=v,eq=Math.abs(p1-p2)<1e-9;
     const y=eq?t=>(1-Math.exp(p1*t)+p1*t*Math.exp(p1*t))/(p1*p1):t=>1/(p1*p2)+Math.exp(p1*t)/(p1*(p1-p2))+Math.exp(p2*t)/(p2*(p2-p1));

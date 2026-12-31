@@ -6,12 +6,12 @@ $$\frac{1}{p^n}1=\frac{t^n}{n!}.$$
 
 Expanding in powers of $1/p$:
 
-$$\frac{p}{p-a}1=\sum_{n\ge0}\frac{a^n}{p^n}1=e^{at}.$$
+$$\frac{p}{p-aI}1=\sum_{n\ge0}\frac{a^n}{p^n}1=e^{at}.$$
 
 ## Examples
 
 - $\dfrac{1}{p}1=t$ and $\dfrac{1}{p^2}1=\dfrac{t^2}{2}$.
-- $\dfrac{1}{p-a}1=\dfrac{e^{at}-1}{a}$ for $a\neq0$.
+- $\dfrac{1}{p-aI}1=\dfrac{e^{at}-1}{a}$ for $a\neq0$.
 
 ## Counterexample
 
