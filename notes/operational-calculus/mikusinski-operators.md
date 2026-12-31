@@ -4,14 +4,14 @@ Since [[convolution]] gives a commutative ring without zero divisors ([[titchmar
 
 Let $l=\{1\}$ be the integration operator and $s=1/l$. For a function $f$ with continuous derivative:
 
-$$\{f'\}=s\{f\}-f(0),\qquad \frac{1}{s-a}=\{e^{at}\}.$$
+$$\{f'\}=s\{f\}-f(0)\,I,\qquad \frac{1}{s-aI}=\{e^{at}\}.$$
 
-The unit of the field plays the role of the Dirac delta.
+The unit $I$ of the field plays the role of the Dirac delta.
 
 ## Examples
 
 - $1/s=\{1\}$ and $1/s^2=\{t\}$.
-- $y'-ay=0,\ y(0)=1$ gives $(s-a)y=1$, so $y=\{e^{at}\}$.
+- $y'-ay=0,\ y(0)=1$ gives $(s-aI)y=I$, so $y=\{e^{at}\}$.
 
 ## Counterexample
 

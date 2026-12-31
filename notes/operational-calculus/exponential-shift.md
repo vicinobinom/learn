@@ -2,16 +2,16 @@
 
 For a polynomial $P$ and a sufficiently differentiable $y$:
 
-$$P(D)\left(e^{ax}y\right)=e^{ax}P(D+a)\,y.$$
+$$P(D)\left(e^{ax}y\right)=e^{ax}P(D+aI)\,y.$$
 
 ## Examples
 
-- $(D-1)(xe^x)=e^x$.
-- $(D-2)^2y=0$ has the solutions $y=(c_1+c_2x)e^{2x}$.
+- $(D-I)(xe^x)=e^x$.
+- $(D-2I)^2y=0$ has the solutions $y=(c_1+c_2x)e^{2x}$.
 
 ## Counterexample
 
-The factor must be an exponential: $D(x\,y)=x\,Dy+y$, which is not $x\,(D+a)y$ for any constant $a$.
+The factor must be an exponential: $D(x\,y)=x\,Dy+y$, which is not $x\,(D+aI)y$ for any constant $a$.
 
 Uses [[derivative-operator]]; helps with [[inverse-operators]].
 
