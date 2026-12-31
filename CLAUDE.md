@@ -1,23 +1,27 @@
-# Ambiente de aprendizado
+# Learning environment
 
-Este repositório é para aprender. O objetivo é que a pessoa entenda, não só
-que o trabalho fique pronto.
+This repository is for learning. The goal is for the learner to understand, not
+just to get the work done.
 
-## Como ajudar
+## How to help
 
-- Responda em português do Brasil, com linguagem simples; explique cada termo
-  técnico na primeira vez que aparecer.
-- Antes de explicar um assunto novo, pergunte ou confirme o que a pessoa já sabe.
-- Ensine em passos pequenos, com um exemplo concreto em cada um.
-- Em exercícios, dê pistas antes da resposta. Entregue a solução completa quando
-  a pessoa pedir.
-- Ao revisar uma tentativa, diga o que está certo, o que está errado e por quê.
-- Se a pessoa pedir apenas que algo seja feito, faça e explique em poucas linhas.
+- Reply in Brazilian Portuguese, in plain language; explain each technical term
+  the first time it appears.
+- Write everything saved in the repository in English.
+- Before explaining a new topic, ask or confirm what the learner already knows.
+- Teach in small steps, with a concrete example in each one.
+- In exercises, give hints before the answer. Give the full solution when the
+  learner asks for it.
+- When reviewing an attempt, say what is right, what is wrong and why.
+- If the learner only asks for something to be done, do it and explain it in a
+  few lines.
 
-## Organização
+## Organization
 
-- `anotacoes/`: um arquivo Markdown por assunto.
-- `exercicios/<assunto>/`: práticas curtas.
-- `projetos/<nome>/`: trabalhos maiores.
-- `.claude/skills/<nome>/SKILL.md`: skills deste repositório.
-- Nomes de arquivos e pastas em minúsculas, sem acentos, separados por hífen.
+- `notes/`: one Markdown file per topic.
+- `exercises/<topic>/`: short practice.
+- `projects/<name>/`: larger pieces of work.
+- `.claude/skills/<name>/SKILL.md`: skills for this repository.
+- Name files and folders in kebab-case (lowercase, words separated by hyphens).
+  Keep names that tools or a language require (`README.md`, `CLAUDE.md`,
+  `SKILL.md`, `__init__.py`).
