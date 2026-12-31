@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operational calculus</title>
+<meta name="claude:search" content="An interactive study course on operational calculus, from the operator D to Mikusiński operators. Read short lessons with examples and counterexamples, explore a concept graph and try calculators for operators, step responses, convolution, Laplace transforms and RC circuits.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.6/dist/katex.min.css">
+<style>
+:root{--bg:#f7f5f0;--fg:#1d1d1f;--mut:#66645e;--card:#fff;--line:#ddd8cc;--acc:#8a3b12;--acc2:#1f5f8b}
+@media (prefers-color-scheme:dark){:root{--bg:#16171a;--fg:#e8e6e1;--mut:#a19e96;--card:#1f2125;--line:#34363c;--acc:#e59a6c;--acc2:#7cbbe6}}
+:root[data-theme=dark]{--bg:#16171a;--fg:#e8e6e1;--mut:#a19e96;--card:#1f2125;--line:#34363c;--acc:#e59a6c;--acc2:#7cbbe6}
+:root[data-theme=light]{--bg:#f7f5f0;--fg:#1d1d1f;--mut:#66645e;--card:#fff;--line:#ddd8cc;--acc:#8a3b12;--acc2:#1f5f8b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Georgia,serif}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;max-width:1100px;margin:0 auto;padding:20px}
+nav h1{font-size:20px;margin:0 0 8px}nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:16px 0 4px}
+nav a{display:block;color:var(--fg);text-decoration:none;padding:2px 8px;border-left:2px solid transparent}
+nav a.on{border-color:var(--acc);color:var(--acc)}
+main{min-width:0}a{color:var(--acc2)}h1,h2,h3{line-height:1.25}
+table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:4px 14px}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:16px 0}
+label{display:inline-block;margin:0 14px 8px 0;font-size:14px}input,select,button{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
+input[type=range]{vertical-align:middle;accent-color:var(--acc)}input[type=number]{width:80px}
+svg{width:100%;height:auto;display:block}.out{font-size:15px;margin:8px 0}
+.node{cursor:pointer}.node text{fill:var(--fg);font:11px sans-serif}
+.pn{display:flex;justify-content:space-between;margin:24px 0;gap:12px}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap"><nav id="nav"></nav><main id="main"></main></div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.6/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@18.4.5/lib/marked.umd.js"></script>
+<script>
+const DATA = /*DATA*/;
+const $ = (s,e=document)=>e.querySelector(s);
+const tex = (s,d)=>katex.renderToString(s,{displayMode:!!d,throwOnError:false});
+const fmt = x=>Number.isFinite(x)?(+x.toPrecision(6)).toString():'undefined';
+const order = DATA.sections.flatMap(s=>s.pages);
+const title = id=>DATA.pages[id].split('\n')[0].slice(2);
+const LABS = {'lab-operator':'Inverse operator','lab-step':'Step response','lab-convolution':'Convolution','lab-laplace':'Laplace transform','lab-rc':'RC circuit'};
+const PAGE_LAB = {'inverse-operators':'lab-operator','expansion-theorem':'lab-step','convolution':'lab-convolution','laplace-transform':'lab-laplace','rc-circuit':'lab-rc'};
+
+function md(src){
+  const m=[];
+  src=src.replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g,(_,d,i)=>{m.push(tex(d||i,d));return '@@'+(m.length-1)+'@@'});
+  src=src.replace(/\[\[([a-z-]+)\]\]/g,(_,id)=>`[${title(id)}](#${id})`);
+  return marked.parse(src).replace(/@@(\d+)@@/g,(_,i)=>m[i]);
+}
+function nav(cur){
+  const link=(id,t)=>`<a href="#${id}" class="${id===cur?'on':''}">${t}</a>`;
+  $('#nav').innerHTML='<h1>Operational calculus</h1>'+link('map','Concept map')+
+    DATA.sections.map(s=>`<h2>${s.name}</h2>`+s.pages.map(p=>link(p,title(p))).join('')).join('')+
+    '<h2>Laboratories</h2>'+Object.entries(LABS).map(([k,v])=>link(k,v)).join('');
+}
+
+/* plotting */
+function plot(series,xmax){
+  const W=640,H=300,L=46,B=24;
+  let ys=series.flatMap(s=>s.pts.map(p=>p[1])).filter(Number.isFinite);
+  let lo=Math.min(0,...ys),hi=Math.max(0,...ys); if(hi-lo<1e-9)hi=lo+1;
+  const X=x=>L+(W-L-8)*x/xmax, Y=y=>8+(H-B-8)*(hi-y)/(hi-lo);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${series.map(s=>s.name).join(', ')}">`+
+   `<line x1="${L}" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/><line x1="${L}" x2="${L}" y1="0" y2="${H-B}" stroke="var(--line)"/>`+
+   `<g fill="var(--mut)" font-size="11"><text x="2" y="14">${fmt(+hi.toPrecision(3))}</text><text x="2" y="${H-B}">${fmt(+lo.toPrecision(3))}</text><text x="${W-30}" y="${H-6}">${xmax}</text><text x="${L}" y="${H-6}">0</text></g>`+
+   series.map(s=>`<polyline fill="none" stroke="${s.color}" stroke-width="2" ${s.dash?'stroke-dasharray="5 4"':''} points="${s.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`).join('')+
+   `</svg><div class="out">`+series.map(s=>`<span style="color:${s.color}">■</span> ${s.name}`).join(' &nbsp; ')+'</div>';
+}
+const sample=(f,xmax,n=200)=>Array.from({length:n+1},(_,i)=>[xmax*i/n,f(xmax*i/n)]);
+function simpson(f,a,b,n=600){if(a===b)return 0;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+const range=(id,l,min,max,v,step)=>`<label>${l} <input type="range" id="${id}" min="${min}" max="${max}" value="${v}" step="${step}"> <output id="${id}-o">${v}</output></label>`;
+const poly=c=>c.map((v,k)=>[v,k]).reverse().filter(([v])=>v).map(([v,k],i)=>(v<0?'-':i?'+':'')+((Math.abs(v)!==1||!k)?fmt(Math.abs(v)):'')+(k?'x'+(k>1?`^{${k}}`:''):'')).join('')||'0';
+const fns={'1':t=>1,'t':t=>t,'t^2':t=>t*t,'e^{-t}':t=>Math.exp(-t),'\\sin t':Math.sin,'\\cos t':Math.cos};
+const sel=(id,l,v)=>`<label>${l} <select id="${id}">${Object.keys(fns).map(k=>`<option ${k===v?'selected':''} value="${k}">${k.replace(/[\\{}]/g,'')}</option>`).join('')}</select></label>`;
+
+const labs={
+'lab-operator':{
+  intro:'A particular solution of $(1-aD)\\,y=f$ for a polynomial $f(x)=c_0+c_1x+c_2x^2+c_3x^3$, from the terminating series $y=f+aDf+a^2D^2f+\\dots$',
+  form:()=>['c0','c1','c2','c3'].map((c,i)=>`<label>c${i} <input type="number" id="${c}" value="${i===2?1:0}"></label>`).join('')+'<label>a <input type="number" id="a" value="1"></label>',
+  run:v=>{const f=[v.c0,v.c1,v.c2,v.c3];const D=p=>p.slice(1).map((c,i)=>c*(i+1));let y=[0,0,0,0],d=f,k=1;
+    while(d.length){d.forEach((c,i)=>y[i]+=k*c);d=D(d);k*=v.a}
+    const dy=D(y);const chk=y.map((c,i)=>c-v.a*(dy[i]||0));
+    return tex(`f=${poly(f)},\\qquad y=${poly(y)}`,1)+tex(`\\text{check: } y-a\\,y'=${poly(chk)}`,1)}},
+'lab-step':{
+  intro:'$\\dfrac{1}{(p-p_1)(p-p_2)}1$ by the expansion theorem, compared with a numerical solution of the differential equation (Runge–Kutta, zero initial conditions). Choose two negative roots.',
+  form:()=>range('p1','p₁',-5,-0.5,-1,0.5)+range('p2','p₂',-5,-0.5,-2,0.5),
+  run:v=>{const{p1,p2}=v,eq=Math.abs(p1-p2)<1e-9;
+    const y=eq?t=>(1-Math.exp(p1*t)+p1*t*Math.exp(p1*t))/(p1*p1):t=>1/(p1*p2)+Math.exp(p1*t)/(p1*(p1-p2))+Math.exp(p2*t)/(p2*(p2-p1));
+    const F=([a,b])=>[b,1+(p1+p2)*b-p1*p2*a];let s=[0,0],num=[[0,0]],h=.03;
+    for(let i=1;i<=200;i++){const add=(k,c)=>s.map((x,j)=>x+c*k[j]);const k1=F(s),k2=F(add(k1,h/2)),k3=F(add(k2,h/2)),k4=F(add(k3,h));s=s.map((x,j)=>x+h/6*(k1[j]+2*k2[j]+2*k3[j]+k4[j]));num.push([i*h,s[0]])}
+    return (eq?'<div class="out">Double root: the expansion theorem does not apply. The repeated-root result is drawn.</div>':'')+
+      plot([{name:'formula',color:'var(--acc)',pts:sample(y,6)},{name:'numerical',color:'var(--acc2)',dash:1,pts:num}],6)}},
+'lab-convolution':{
+  intro:'$(f*g)(t)=\\int_0^t f(\\tau)\\,g(t-\\tau)\\,d\\tau$, computed numerically.',
+  form:()=>sel('f','f','t')+sel('g','g','t')+range('t','t',0,6,2,0.1),
+  run:v=>{const f=fns[v.f],g=fns[v.g],c=(a,b,t)=>simpson(x=>a(x)*b(t-x),0,t,200);
+    return `<div class="out">(f∗g)(${v.t}) = <b>${fmt(c(f,g,v.t))}</b> &nbsp; (g∗f)(${v.t}) = <b>${fmt(c(g,f,v.t))}</b></div>`+
+      plot([{name:'(f∗g)(t)',color:'var(--acc)',pts:sample(t=>c(f,g,t),6,100)},{name:'f',color:'var(--acc2)',dash:1,pts:sample(f,6)}],6)}},
+'lab-laplace':{
+  intro:'Numerical value of $\\int_0^{60} e^{-st}f(t)\\,dt$ beside the table formula.',
+  form:()=>sel('f','f','1')+range('s','s',0.5,5,2,0.1),
+  run:v=>{const s=v.s,T={'1':1/s,'t':1/s**2,'t^2':2/s**3,'e^{-t}':1/(s+1),'\\sin t':1/(s*s+1),'\\cos t':s/(s*s+1)};
+    return `<div class="out">integral: <b>${fmt(simpson(t=>Math.exp(-s*t)*fns[v.f](t),0,60,6000))}</b><br>table: <b>${fmt(T[v.f])}</b></div>`+plot([{name:'e^(−st) f(t)',color:'var(--acc)',pts:sample(t=>Math.exp(-s*t)*fns[v.f](t),8)}],8)}},
+'lab-rc':{
+  intro:'Capacitor voltage $v(t)=V(1-e^{-t/RC})$, initially uncharged.',
+  form:()=>range('R','R (kΩ)',1,100,10,1)+range('C','C (µF)',10,500,100,10)+range('V','V (volt)',1,12,5,1),
+  run:v=>{const tau=v.R*v.C/1000;return `<div class="out">RC = <b>${fmt(tau)} s</b>, v(RC) = <b>${fmt(v.V*(1-Math.exp(-1)))} V</b></div>`+
+    plot([{name:'v(t), volt; horizontal axis in seconds, 0 to 10',color:'var(--acc)',pts:sample(t=>v.V*(1-Math.exp(-t/tau)),10)}],10)}},
+};
+const saved=(self.claude?.hot?.data)||{};
+function mountLab(id,el){
+  const L=labs[id];el.innerHTML=`<div class="card"><h3>Laboratory: ${LABS[id]}</h3>${md(L.intro)}<div class="f">${L.form()}</div><div class="r" aria-live="polite"></div></div>`;
+  const els=[...el.querySelectorAll('input,select')];
+  els.forEach(e=>{const s=saved[id]?.[e.id];if(s!==undefined)e.value=s});
+  const run=()=>{const v={};(saved[id]={});els.forEach(e=>{saved[id][e.id]=e.value;v[e.id]=e.tagName==='SELECT'?e.value:+e.value;const o=el.querySelector('#'+e.id+'-o');if(o)o.textContent=e.value});el.querySelector('.r').innerHTML=L.run(v)};
+  el.oninput=run;run();
+}
+self.claude?.hot?.snapshot(()=>saved);
+
+/* concept map from the knowledge graph */
+function graph(){
+  const g=DATA.graph,n=g.nodes.map(d=>({...d}));
+  const by=Object.fromEntries(n.map(d=>[d.id,d])),E=g.edges.map(e=>[by[e.source],by[e.target]]).filter(e=>e[0]&&e[1]);
+  DATA.sections.forEach((s,i)=>{const x=115+i*223;
+    const topic=n.find(d=>d.type==='topic'&&d.name===s.name); if(topic)Object.assign(topic,{x,y:40});
+    s.pages.forEach((id,j)=>Object.assign(by['article:'+id],{x:x+(j%2?18:-18),y:130+j*95}))});
+  n.filter(d=>d.type==='entity').forEach((d,i,a)=>Object.assign(d,{x:90+i*720/(a.length-1),y:580}));
+  const col={article:'var(--acc)',topic:'var(--acc2)',entity:'var(--mut)'};
+  return `<h2>Concept map</h2><p>Select a lesson (circle) to open it. Colours: lessons, sections (blue), people (grey).</p><div class="card"><svg viewBox="0 0 900 640">`+
+   E.map(([p,q])=>`<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="var(--line)"/>`).join('')+
+   n.map(d=>{const inner=`<circle cx="${d.x}" cy="${d.y}" r="${d.type==='topic'?10:7}" fill="${col[d.type]||'var(--mut)'}"/><text x="${d.x}" y="${d.y+20}" text-anchor="middle">${d.name}</text>`;
+     return d.type==='article'?`<a class="node" href="#${d.id.split(':')[1]}">${inner}</a>`:`<g class="node">${inner}</g>`}).join('')+'</svg></div>';
+}
+function show(){
+  let id=location.hash.slice(1);if(!DATA.pages[id]&&!labs[id]&&id!=='map')id='history';
+  nav(id);const m=$('#main');m.oninput=null;
+  if(id==='map')m.innerHTML=graph();
+  else if(labs[id]){m.innerHTML='<div></div>';mountLab(id,m.firstChild)}
+  else{const i=order.indexOf(id);
+    m.innerHTML=md(DATA.pages[id])+'<div id="lab"></div><div class="pn">'+
+    (i>0?`<a href="#${order[i-1]}">← ${title(order[i-1])}</a>`:'<span></span>')+(i<order.length-1?`<a href="#${order[i+1]}">${title(order[i+1])} →</a>`:'')+'</div>';
+    if(PAGE_LAB[id])mountLab(PAGE_LAB[id],$('#lab'))}
+  scrollTo(0,0);
+}
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
