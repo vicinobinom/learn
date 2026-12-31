@@ -23,7 +23,16 @@ table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:4px 14
 label{display:inline-block;margin:0 14px 8px 0;font-size:14px}input,select,button{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
 input[type=range]{vertical-align:middle;accent-color:var(--acc)}input[type=number]{width:80px}
 svg{width:100%;height:auto;display:block}.out{font-size:15px;margin:8px 0}
-.node{cursor:pointer}.node text{fill:var(--fg);font:11px sans-serif}
+.node{cursor:grab}.node text{fill:var(--fg);font:13px sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.wrap.wide{max-width:none}
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;height:80vh;min-height:420px}
+.mapbox.full{position:fixed;inset:0;height:auto;z-index:10;border-radius:0}
+.tools{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border-bottom:1px solid var(--line)}
+.tools button{cursor:pointer;min-width:38px}
+.mapbox svg{flex:1;min-height:0;height:100%;touch-action:none;user-select:none;cursor:move}
+.mapbox line{stroke:var(--mut);stroke-opacity:.35}
+.mapbox line.hi{stroke:var(--acc);stroke-opacity:1;stroke-width:2.5}
+.mapbox .dim{opacity:.2}
 .pn{display:flex;justify-content:space-between;margin:24px 0;gap:12px}
 @media(max-width:760px){.wrap{grid-template-columns:1fr}}
 </style>
@@ -119,23 +128,88 @@ function mountLab(id,el){
 self.claude?.hot?.snapshot(()=>saved);
 
 /* concept map from the knowledge graph */
-function graph(){
+const HOME={x:0,y:0,w:900,h:640};
+function graph(m){
   const g=DATA.graph,n=g.nodes.map(d=>({...d}));
-  const by=Object.fromEntries(n.map(d=>[d.id,d])),E=g.edges.map(e=>[by[e.source],by[e.target]]).filter(e=>e[0]&&e[1]);
-  DATA.sections.forEach((s,i)=>{const x=115+i*223;
-    const topic=n.find(d=>d.type==='topic'&&d.name===s.name); if(topic)Object.assign(topic,{x,y:40});
-    s.pages.forEach((id,j)=>Object.assign(by['article:'+id],{x:x+(j%2?18:-18),y:130+j*95}))});
-  n.filter(d=>d.type==='entity').forEach((d,i,a)=>Object.assign(d,{x:90+i*720/(a.length-1),y:580}));
+  const by=Object.fromEntries(n.map(d=>[d.id,d])),E=g.edges.filter(e=>by[e.source]&&by[e.target]);
+  function layout(){
+    DATA.sections.forEach((s,i)=>{const x=115+i*223;
+      const topic=n.find(d=>d.type==='topic'&&d.name===s.name); if(topic)Object.assign(topic,{x,y:40});
+      s.pages.forEach((id,j)=>Object.assign(by['article:'+id],{x:x+(j%2?18:-18),y:130+j*95}))});
+    n.filter(d=>d.type==='entity').forEach((d,i,a)=>Object.assign(d,{x:90+i*720/(a.length-1),y:580}));
+  }
+  layout();
+  const state=saved.map||(saved.map={view:{...HOME},pos:{}});
+  n.forEach(d=>Object.assign(d,state.pos[d.id]));
+  const view=state.view;
   const col={article:'var(--acc)',topic:'var(--acc2)',entity:'var(--mut)'};
-  return `<h2>Concept map</h2><p>Select a lesson (circle) to open it. Colours: lessons, sections (blue), people (grey).</p><div class="card"><svg viewBox="0 0 900 640">`+
-   E.map(([p,q])=>`<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="var(--line)"/>`).join('')+
-   n.map(d=>{const inner=`<circle cx="${d.x}" cy="${d.y}" r="${d.type==='topic'?10:7}" fill="${col[d.type]||'var(--mut)'}"/><text x="${d.x}" y="${d.y+20}" text-anchor="middle">${d.name}</text>`;
-     return d.type==='article'?`<a class="node" href="#${d.id.split(':')[1]}">${inner}</a>`:`<g class="node">${inner}</g>`}).join('')+'</svg></div>';
+  m.innerHTML=`<h2>Concept map</h2><p>Drag the background to move and a circle to rearrange it. Zoom with the mouse wheel, two fingers or the buttons. Click a lesson to open it. Colours: lessons, sections (blue), people (grey).</p>
+  <div class="mapbox"><div class="tools"><button data-a="in" aria-label="Zoom in">+</button><button data-a="out" aria-label="Zoom out">−</button><button data-a="reset">Reset</button><button data-a="full">Enlarge</button></div>
+  <svg aria-label="Concept map">`+
+  E.map(e=>`<line data-s="${e.source}" data-t="${e.target}"/>`).join('')+
+  n.map(d=>{const inner=`<circle r="${d.type==='topic'?12:9}" fill="${col[d.type]||'var(--mut)'}"/><text y="25" text-anchor="middle">${d.name}</text>`;
+    return d.type==='article'?`<a class="node" data-id="${d.id}" href="#${d.id.split(':')[1]}">${inner}</a>`:`<g class="node" data-id="${d.id}">${inner}</g>`}).join('')+'</svg></div>';
+
+  const box=$('.mapbox',m),svg=$('svg',box),nodes=[...svg.querySelectorAll('.node')],lines=[...svg.querySelectorAll('line')];
+  const applyView=()=>svg.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);
+  function draw(){
+    nodes.forEach(el=>{const d=by[el.dataset.id];el.setAttribute('transform',`translate(${d.x},${d.y})`)});
+    lines.forEach(l=>{const p=by[l.dataset.s],q=by[l.dataset.t];l.setAttribute('x1',p.x);l.setAttribute('y1',p.y);l.setAttribute('x2',q.x);l.setAttribute('y2',q.y)});
+  }
+  const point=(x,y)=>new DOMPoint(x,y).matrixTransform(svg.getScreenCTM().inverse());
+  function zoom(factor,cx=view.x+view.w/2,cy=view.y+view.h/2){
+    const w=Math.min(2000,Math.max(120,view.w*factor)),k=w/view.w;
+    view.x=cx-(cx-view.x)*k;view.y=cy-(cy-view.y)*k;view.w=w;view.h*=k;applyView();
+  }
+  function highlight(id){
+    const near=new Set([id]);
+    lines.forEach(l=>{const hit=l.dataset.s===id||l.dataset.t===id;l.classList.toggle('hi',hit);l.classList.toggle('dim',!!id&&!hit);if(hit){near.add(l.dataset.s);near.add(l.dataset.t)}});
+    nodes.forEach(el=>el.classList.toggle('dim',!!id&&!near.has(el.dataset.id)));
+  }
+  svg.addEventListener('wheel',e=>{e.preventDefault();const p=point(e.clientX,e.clientY);zoom(Math.exp(e.deltaY*(e.deltaMode?.05:.0015)),p.x,p.y)},{passive:false});
+
+  const pointers=new Map();let target=null,start=null,moved=false;
+  svg.addEventListener('pointerdown',e=>{
+    if(e.button>0)return;
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pointers.size===1){target=e.target.closest('.node');start={x:e.clientX,y:e.clientY};moved=false}
+    else{target=null;moved=true}
+  });
+  svg.addEventListener('pointermove',e=>{
+    const old=pointers.get(e.pointerId);if(!old)return;
+    const now={x:e.clientX,y:e.clientY};
+    if(!moved&&Math.hypot(now.x-start.x,now.y-start.y)<5)return;
+    moved=true;svg.setPointerCapture(e.pointerId);
+    const a=point(old.x,old.y),b=point(now.x,now.y);
+    if(pointers.size===2){
+      const other=[...pointers].find(([id])=>id!==e.pointerId)[1],c=point(other.x,other.y);
+      zoom(Math.hypot(old.x-other.x,old.y-other.y)/(Math.hypot(now.x-other.x,now.y-other.y)||1),c.x,c.y);
+    }else if(target){
+      const d=by[target.dataset.id];d.x+=b.x-a.x;d.y+=b.y-a.y;state.pos[d.id]={x:d.x,y:d.y};draw();
+    }else{view.x-=b.x-a.x;view.y-=b.y-a.y;applyView()}
+    pointers.set(e.pointerId,now);
+  });
+  const release=e=>pointers.delete(e.pointerId);
+  svg.addEventListener('pointerup',release);svg.addEventListener('pointercancel',release);
+  svg.addEventListener('pointerleave',e=>{if(!moved)release(e)});
+  svg.addEventListener('click',e=>{if(moved)e.preventDefault()});
+  svg.addEventListener('dragstart',e=>e.preventDefault());
+  nodes.forEach(el=>{el.addEventListener('pointerenter',()=>{if(!pointers.size)highlight(el.dataset.id)});el.addEventListener('pointerleave',()=>highlight())});
+
+  const full=$('[data-a=full]',box);
+  const enlarge=on=>{box.classList.toggle('full',on);full.textContent=on?'Close':'Enlarge'};
+  box.addEventListener('click',e=>{const a=e.target.dataset?.a;
+    if(a==='in')zoom(.8);if(a==='out')zoom(1.25);
+    if(a==='reset'){Object.assign(view,HOME);state.pos={};layout();draw();applyView()}
+    if(a==='full')enlarge(!box.classList.contains('full'));
+  });
+  m.onkeydown=e=>{if(e.key==='Escape')enlarge(false)};
+  draw();applyView();
 }
 function show(){
   let id=location.hash.slice(1);if(!DATA.pages[id]&&!labs[id]&&id!=='map')id='history';
-  nav(id);const m=$('#main');m.oninput=null;
-  if(id==='map')m.innerHTML=graph();
+  nav(id);const m=$('#main');m.oninput=m.onkeydown=null;$('.wrap').classList.toggle('wide',id==='map');
+  if(id==='map')graph(m);
   else if(labs[id]){m.innerHTML='<div></div>';mountLab(id,m.firstChild)}
   else{const i=order.indexOf(id);
     m.innerHTML=md(DATA.pages[id])+'<div id="lab"></div><div class="pn">'+
