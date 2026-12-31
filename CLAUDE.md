@@ -76,5 +76,12 @@ reference again before citing it.
 ## Branches
 
 - `main` is the default branch and holds everything that must last.
-- Session branches get deleted. When a piece of work is done, commit it, bring it
-  into `main` and push `main`, without force-pushing.
+- Large changes, or changes that may significantly alter the code, never go
+  directly into `main`: push them to a session branch, open a pull request and
+  wait. The user reviews and merges it. Large means, for example, changing many
+  files, restructuring folders, rewriting or removing existing content, changing
+  code behavior or changing these instructions. When in doubt, open a pull
+  request.
+- Small changes (a new note, a typo fix) may go directly into `main`: commit
+  them and push, without force-pushing.
+- Session branches get deleted. Do not delete one whose pull request is open.
