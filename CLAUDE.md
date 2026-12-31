@@ -25,3 +25,9 @@ just to get the work done.
 - Name files and folders in kebab-case (lowercase, words separated by hyphens).
   Keep names that tools or a language require (`README.md`, `CLAUDE.md`,
   `SKILL.md`, `__init__.py`).
+
+## Branches
+
+- `main` is the default branch and holds everything that must last.
+- Session branches get deleted. When a piece of work is done, commit it, bring it
+  into `main` and push `main`, without force-pushing.
