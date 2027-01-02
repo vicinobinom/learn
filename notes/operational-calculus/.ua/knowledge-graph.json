@@ -15,6 +15,15 @@
  },
  "nodes": [
   {
+   "id": "article:banach-space",
+   "type": "article",
+   "name": "Banach space",
+   "filePath": "banach-space.md",
+   "summary": "A complete normed vector space.",
+   "tags": ["1. operators"],
+   "complexity": "simple"
+  },
+  {
    "id": "article:convolution",
    "type": "article",
    "name": "Convolution",
@@ -192,7 +201,8 @@
     "content": "# Inverse operators\n\n$D$ is not injective, since $D1=0$. An \"inverse\" must therefore fix a condition. With $Jf(x)=\\int_0^x f(t)\\,dt$:\n\n$$DJf=f,\\qquad JDf=f-f(0).$$\n\nWith the initial value zero, the solution of $(D-aI)y=f$ is\n\n$$\\frac{1}{D-aI}f=e^{ax}\\int_0^x e^{-at}f(t)\\,dt.$$\n\nOn a polynomial, a formal series in $D$ terminates and gives one particular solution:\n\n$$\\frac{1}{I-D}x^2=(I+D+D^2+\\dots)x^2=x^2+2x+2.$$\n\n## Examples\n\n- $\\dfrac{1}{D-I}1=e^x-1$.\n- $(I-D)(x^2+2x+2)=x^2$.\n\n## Counterexample\n\nOn $f=e^x$ every term of $(I+D+D^2+\\dots)f$ equals $e^x$, so the series diverges.\n\nBuilds on [[derivative-operator]].\n\n## Sources\n\n- [MIT 18.03 supplementary notes on operators](https://math.mit.edu/~jorloff/suppnotes/suppnotes03/o.pdf)\n- [Wikipedia, Operational calculus (alternative source)](https://en.wikipedia.org/wiki/Operational_calculus)\n\nChecked on 2026-12-31 through web search excerpts only; the pages themselves could not be opened.\n\nNot confirmed in a source text: the formulas of this page; they were checked by direct computation.\n",
     "backlinks": [
      "article:derivative-operator",
-     "article:exponential-shift"
+     "article:exponential-shift",
+    "article:banach-space"
     ]
    }
   },
@@ -404,6 +414,13 @@
   }
  ],
  "edges": [
+  {
+   "source": "article:inverse-operators",
+   "target": "article:banach-space",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.7
+  },
   {
    "source": "article:convolution",
    "target": "article:laplace-transform",
