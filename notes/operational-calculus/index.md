@@ -8,6 +8,7 @@ Study notes from the basics onwards.
 - [[derivative-operator]]
 - [[inverse-operators]]
 - [[exponential-shift]]
+- [[banach-space]]
 
 ## 2. Heaviside's method
 

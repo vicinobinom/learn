@@ -23,7 +23,7 @@ On $f=e^x$ every term of $(I+D+D^2+\dots)f$ equals $e^x$, so the series diverges
 
 ## Conditions for the series
 
-- **Bounded operators.** If $A$ is a bounded linear operator on a Banach space and $\|A\|<1$, then $(I-A)^{-1}=\sum_{n\ge0}A^n$. The condition is sufficient, not necessary.
+- **Bounded operators.** If $A$ is a bounded linear operator on a [[banach-space]] and $\|A\|<1$, then $(I-A)^{-1}=\sum_{n\ge0}A^n$. The condition is sufficient, not necessary.
 - **The operator $D$.** The result above does not justify $\sum D^n$, since $D$ is not a bounded operator on a Banach space here. The series must be examined on each function: it terminates on polynomials, and on $e^{\lambda x}$ it converges exactly when $|\lambda|<1$. For instance, $\sum_{n\ge0}D^ne^{x/2}=2e^{x/2}$.
 - **The integration operator $J$.** On $L^2[0,1]$ its spectral radius is zero, so $\sum(aJ)^n$ converges for every $a$.
 
