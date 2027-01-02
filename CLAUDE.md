@@ -92,3 +92,6 @@ an external service. See `vendor/README.md`.
 - Small changes (a new note, a typo fix) may go directly into `main`: commit
   them and push, without force-pushing.
 - Session branches get deleted. Do not delete one whose pull request is open.
+- After the user merges a pull request, update the local copy so that it matches
+  GitHub: switch to `main` and run `git pull`. Check for uncommitted changes
+  first.
